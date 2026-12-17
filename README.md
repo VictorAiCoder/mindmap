@@ -70,4 +70,6 @@ Vue 3 + TypeScript + Vite 7 + Vuetify 4 + Vitest + FSD v2.1
 
 ---
 
-Приватный проект. Все права защищены.
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).

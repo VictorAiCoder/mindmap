@@ -242,7 +242,7 @@ Every directory has a **single responsibility**. Cross-module communication goes
 
 ## 📄 License
 
-[Add license here]
+MIT — see [LICENSE](LICENSE).
 
 ---
 
