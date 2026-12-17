@@ -8,6 +8,11 @@
 ![Vitest](https://img.shields.io/badge/tested_with-Vitest-6e9f18?logo=vitest&logoColor=white)
 ![FSD](https://img.shields.io/badge/architecture-FSD%20v2.1-3b82f6?logo=figma&logoColor=white)
 [![CI](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-GitHub_Pages-success?logo=github)](https://victoraicoder.github.io/mindmap/)
+
+**[Живое демо → GitHub Pages](https://victoraicoder.github.io/mindmap/)**
+
+![MindMap — markdown превращается в интерактивную карту](docs/screenshots/map-main.png)
 
 ---
 
@@ -22,6 +27,7 @@
 - Двунаправленный markdown I/O
 - Автоматическая раскладка с кастомными позициями
 - Markdown-заметки с GFM (таблицы, чек-листы)
+- Mermaid-диаграммы в заметках узлов
 - Подсветка 50+ языков (highlight.js, ~40 КБ gzip)
 - Галерея изображений с drag-and-drop и сегментным редактором
 - Undo/redo (до 50 шагов)
@@ -31,12 +37,22 @@
 - XSS-защита (DOMPurify)
 - Масштабирование узлов (0.75x — 2.5x)
 
+## Скриншоты
+
+| Радиальная раскладка | Тёмная тема |
+|---|---|
+| ![Радиальная раскладка](docs/screenshots/map-radial.png) | ![Тёмная тема](docs/screenshots/map-dark.png) |
+
+GFM-заметки в узле: таблицы и код:
+
+![GFM-заметки](docs/screenshots/map-notes-dark.png)
+
 ## Архитектура
 
 **Feature-Sliced Design v2.1** — строгая иерархия слоёв:
 
 ```
-app/ → widgets/ → features/ → entities/ → shared/
+app/ → editor/ → embed/ → features/ → entities/ → shared/
 ```
 
 Импорты только сверху вниз. Public API через `index.ts`.

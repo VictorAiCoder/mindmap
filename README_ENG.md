@@ -9,6 +9,11 @@ Import a Markdown document — get an interactive mind map. Edit visually — ex
 ![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/tested_with-Vitest-6e9f18?logo=vitest&logoColor=white)
 [![CI](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-GitHub_Pages-success?logo=github)](https://victoraicoder.github.io/mindmap/)
+
+**[Live demo → GitHub Pages](https://victoraicoder.github.io/mindmap/)**
+
+![MindMap — markdown turns into an interactive map](docs/screenshots/map-main.png)
 
 ---
 
@@ -35,6 +40,18 @@ Most mind map tools lock your data inside proprietary formats. **MindMap is buil
 - ⚡ **Drag-and-drop tree editing** with visual hints
 - 🌗 **Light/dark theming** via Vuetify design tokens
 - 🛡️ **XSS-safe rendering** — all user markdown sanitized through DOMPurify
+
+---
+
+## 📸 Screenshots
+
+| Radial layout | Dark theme |
+|---|---|
+| ![Radial layout](docs/screenshots/map-radial.png) | ![Dark theme](docs/screenshots/map-dark.png) |
+
+GFM notes on a node: tables and code:
+
+![GFM notes](docs/screenshots/map-notes-dark.png)
 
 ---
 
