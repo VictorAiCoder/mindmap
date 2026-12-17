@@ -23,7 +23,7 @@ export function useEmbedMode(api: MindMapApi) {
   const embedMarkdown = ref('')
 
   function toggle(): void {
-    if (!isEmbedMode.value && !api) {
+    if (!isEmbedMode.value) {
       embedMarkdown.value = suppressExport(() => api.exportTree('markdown'))
     }
     isEmbedMode.value = !isEmbedMode.value

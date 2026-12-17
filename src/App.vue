@@ -23,7 +23,7 @@
     <v-main>
       <div
         class="mindmap-viewer"
-        :class="{'mindmap-viewer--fullscreen': isFullscreen.value}"
+        :class="{'mindmap-viewer--fullscreen': isFullscreen}"
       >
         <div v-if="isLoading" class="mindmap-viewer__loading">Загрузка…</div>
         <MindMapCanvas
@@ -47,13 +47,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, provide, defineAsyncComponent } from 'vue'
+import { ref, computed, provide, defineAsyncComponent } from 'vue'
 import ToolbarPanel from './editor/toolbar/ToolbarPanel.vue'
 import { useMindMapApi } from './embed/composables/useMindMapApi'
 import { mindMapKey } from './embed/injection-keys'
 import { useFullscreen } from './embed/composables/useFullscreen'
 import { useMindMapData } from './embed/composables/useMindMapData'
-import type { MindMapApi } from './embed/types/mindmap-api'
 import { useTheme } from './app/model/useTheme'
 import { useNotification } from './editor/composables/useNotification'
 import { useEditorActions } from './editor/composables/useEditorActions'
@@ -66,7 +65,7 @@ const MindMapCanvas = defineAsyncComponent(() =>
 const mindmap = useMindMapApi(null, { persistence: true })
 const { isFullscreen } = useFullscreen()
 const { isLoading } = useMindMapData({
-  api: mindmap as MindMapApi
+  api: computed(() => mindmap)
 })
 
 provide(mindMapKey, mindmap)
