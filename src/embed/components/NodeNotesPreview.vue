@@ -110,7 +110,7 @@ const { isExpanded, onMouseEnter, onMouseLeave } = useHoverExpansion({
   pinned,
 })
 
-const { renderedHtml } = useAsyncMarkdown(notes)
+const { renderedHtml } = useAsyncMarkdown(notes, isDark)
 
 // ─── Handlers ───────────────────────────────
 

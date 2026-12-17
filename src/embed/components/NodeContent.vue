@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { LayoutPosition } from '@features/layout'
+import { MM_NODE_DEFAULT } from '@shared/config/theme'
 
 // ─── Props / Emits ──────────────────────────
 
@@ -68,7 +69,7 @@ const hasNotes = computed<boolean>(() => !!node.value.notes?.trim())
 const childCount = computed<number>(() => node.value.children?.length ?? 0)
 
 const text = computed<string>(() => node.value.text)
-const color = computed<string>(() => node.value.color || '#5C6BC0')
+const color = computed<string>(() => node.value.color || MM_NODE_DEFAULT)
 const collapsed = computed<boolean>(() => !!node.value.collapsed)
 const pinned = computed<boolean>(() => props.pos.hasCustomPos)
 

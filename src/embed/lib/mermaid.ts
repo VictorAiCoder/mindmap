@@ -6,36 +6,38 @@
  *
  * Usage:
  *   import { renderMermaidInHtml } from '../lib/mermaid'
- *   const html = await renderMermaidInHtml(markedHtml)
+ *   const html = await renderMermaidInHtml(markedHtml, { isDark })
  */
 
-let initialized = false
+import { MM_MERMAID } from '@shared/config/theme'
 
-async function ensureMermaid() {
-  if (initialized) return
+/** Theme keys of the MM_MERMAID palette ('light' | 'dark'). */
+type MermaidThemeName = keyof typeof MM_MERMAID
+
+/**
+ * Mermaid поддерживает только 'dark' | 'default' (нет 'light'),
+ * поэтому светлая палитра строится через themeVariables поверх 'default'.
+ */
+function toMermaidTheme(theme: MermaidThemeName): 'dark' | 'default' {
+  return theme === 'dark' ? 'dark' : 'default'
+}
+
+let initializedTheme: MermaidThemeName | null = null
+
+async function ensureMermaid(theme: MermaidThemeName) {
+  if (initializedTheme === theme) return
   const mermaid = (await import('mermaid')).default
   mermaid.initialize({
     startOnLoad: false,
-    theme: 'dark',
+    theme: toMermaidTheme(theme),
     securityLevel: 'strict',
     fontFamily: "'JetBrains Mono', monospace",
     themeVariables: {
-      primaryColor: '#141414',
-      primaryTextColor: '#c8c8c8',
-      primaryBorderColor: '#27b94b',
-      lineColor: '#27b94b',
+      ...MM_MERMAID[theme],
       fontSize: '1.5em',
-      noteBkgColor: '#141414',
-      noteTextColor: '#c8c8c8',
-      noteBorderColor: '#27b94b',
-      actorBkg: '#141414',
-      actorTextColor: '#c8c8c8',
-      actorBorder: '#27b94b',
-      signalColor: '#c8c8c8',
-      signalTextColor: '#c8c8c8',
     }
   })
-  initialized = true
+  initializedTheme = theme
 }
 
 let idCounter = 0
@@ -45,12 +47,19 @@ let idCounter = 0
  *
  * marked outputs: <pre><code class="language-mermaid">...</code></pre>
  * This function replaces each with: <div class="mermaid">SVG</div>
+ *
+ * @param options.isDark — render diagrams in the dark palette
+ *   (default: light)
  */
-export async function renderMermaidInHtml(html: string): Promise<string> {
+export async function renderMermaidInHtml(
+  html: string,
+  options?: { isDark?: boolean },
+): Promise<string> {
   // Check if there are any mermaid blocks
   if (!html.includes('language-mermaid')) return html
 
-  await ensureMermaid()
+  const theme: MermaidThemeName = options?.isDark ? 'dark' : 'light'
+  await ensureMermaid(theme)
   const mermaid = (await import('mermaid')).default
 
   // Regex matches <pre><code class="language-mermaid">content</code></pre>

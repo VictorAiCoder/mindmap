@@ -61,9 +61,9 @@ function onTriggerClick(): void {
   width: 1.757em;                               /* 26px */
   height: 1.757em;
   border-radius: 50%;
-  border: 0.107em solid rgba(0, 0, 0, 0.08);    /* 1.5px */
+  border: 0.107em solid rgba(var(--v-theme-on-surface), 0.08);    /* 1.5px */
   background: rgb(var(--v-theme-surface));
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(var(--v-theme-on-surface), 0.5);
   cursor: pointer;
   display: flex;
   align-items: center;

@@ -133,14 +133,14 @@ const imgStyle = computed<CSSProperties>(() => {
 .img-preview {
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(var(--v-theme-on-surface), 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .img-preview--empty {
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(var(--v-theme-on-surface), 0.08);
 }
 
 .img-preview__img {

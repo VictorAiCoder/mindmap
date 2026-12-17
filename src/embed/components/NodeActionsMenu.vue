@@ -212,8 +212,8 @@ function onAfterLeave() {
   color: rgb(var(--v-theme-primary));
 }
 
-.menu-item--warn { color: #F57C00; }
-.menu-item--warn:hover { background: rgba(255, 152, 0, 0.08); color: #E65100; }
+.menu-item--warn { color: var(--mm-warn); }
+.menu-item--warn:hover { background: color-mix(in srgb, var(--mm-warn) 8%, transparent); color: var(--mm-warn-hover); }
 
 .menu-item--danger { color: #E53935; }
 .menu-item--danger:hover { background: rgba(244, 67, 54, 0.08); color: #C62828; }

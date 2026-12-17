@@ -3,6 +3,7 @@ import { computed, type ComputedRef, type Ref } from 'vue'
 import type { MindMapNode } from '@entities/node'
 import type { LayoutData, LayoutPosition } from '@features/layout'
 import { calcBezierPath, type NodeBox } from '@shared/lib/bezier'
+import { MM_CONNECTION_FALLBACK } from '@shared/config/theme'
 
 /**
  * Одна соединительная линия между родителем и ребёнком.
@@ -85,7 +86,7 @@ export function useConnections(
         parentId: node.id,
         childId: child.id,
         path: calcBezierPath(parentBox, childBox),
-        color: child.color || '#999',
+        color: child.color || MM_CONNECTION_FALLBACK,
       })
 
       buildConnections(child, posMap, out)

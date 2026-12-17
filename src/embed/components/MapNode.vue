@@ -64,6 +64,7 @@
 <script setup lang="ts">
 import { ref, computed, inject, toRef, type CSSProperties } from 'vue'
 import { injectStrict } from '@shared/lib/injectStrict'
+import { MM_NODE_DEFAULT } from '@shared/config/theme'
 
 import { computeEffectiveScale } from '@entities/node/model/useNodeScale'
 import { useNodeMenu } from '../composables/useNodeMenu'
@@ -199,7 +200,7 @@ const nodeStyle = computed<CSSProperties>(() => {
 })
 
 const bgStyle = computed<CSSProperties>(() => {
-  const color = props.pos.node.color || '#5C6BC0'
+  const color = props.pos.node.color || MM_NODE_DEFAULT
   if (isRoot.value) {
     return { background: color, borderRadius: '1.786em' }
   }
@@ -260,11 +261,11 @@ const bgStyle = computed<CSSProperties>(() => {
 }
 
 .map-node--drag-over .map-node__bg {
-  box-shadow: 0 0 0 0.214em rgba(33, 150, 243, 0.6) !important;
+  box-shadow: 0 0 0 0.214em rgba(var(--v-theme-primary), 0.6) !important;
 }
 
 .map-node--image-drop .map-node__bg {
-  box-shadow: 0 0 0 0.214em rgba(76, 175, 80, 0.6) !important;
+  box-shadow: 0 0 0 0.214em rgba(var(--v-theme-success), 0.6) !important;
 }
 
 .map-node--scaled { z-index: 3; }
@@ -278,7 +279,7 @@ const bgStyle = computed<CSSProperties>(() => {
   width: 0.571em;
   height: 0.571em;
   border-radius: 50%;
-  background: #FF9800;
+  background: rgb(var(--v-theme-warning));
   border: 0.107em solid white;
   z-index: 11;
 }

@@ -72,6 +72,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { LayoutPosition } from '@features/layout/model/types'
+import { MM_ACCENT } from '@shared/config/theme'
 
 // --- Props / Emits ----------------------------
 
@@ -102,7 +103,7 @@ const hasNotes = computed<boolean>(() => !!node.value.notes?.trim())
 const childCount = computed<number>(() => node.value.children?.length ?? 0)
 
 const text = computed<string>(() => node.value.text)
-const color = computed<string>(() => node.value.color || '#27b94b')
+const color = computed<string>(() => node.value.color || MM_ACCENT)
 const collapsed = computed<boolean>(() => !!node.value.collapsed)
 const pinned = computed<boolean>(() => props.pos.hasCustomPos)
 

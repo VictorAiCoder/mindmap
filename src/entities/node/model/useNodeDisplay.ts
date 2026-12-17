@@ -2,6 +2,7 @@
 import { computed, type Ref, type ComputedRef } from 'vue'
 import type { LayoutPosition } from '@/features/layout'
 import type { MindMapNode } from '@entities/node'
+import { MM_NODE_DEFAULT } from '@shared/config/theme'
 
 /**
  * Общие производные значения для отображения узла.
@@ -22,8 +23,6 @@ export interface NodeDisplay {
   pinned:   ComputedRef<boolean>
 }
 
-const DEFAULT_NODE_COLOR = '#5C6BC0'
-
 export function useNodeDisplay(pos: Ref<LayoutPosition>): NodeDisplay {
   const node = computed(() => pos.value.node)
 
@@ -32,7 +31,7 @@ export function useNodeDisplay(pos: Ref<LayoutPosition>): NodeDisplay {
     isRoot:   computed(() => pos.value.depth === 0),
     isLeaf:   computed(() => pos.value.depth >= 2),
     hasNotes: computed(() => !!node.value.notes?.trim()),
-    color:    computed(() => node.value.color || DEFAULT_NODE_COLOR),
+    color:    computed(() => node.value.color || MM_NODE_DEFAULT),
     pinned:   computed(() => pos.value.hasCustomPos),
   }
 }

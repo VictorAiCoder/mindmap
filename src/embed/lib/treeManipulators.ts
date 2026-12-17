@@ -1,12 +1,13 @@
 // embed/lib/treeManipulators.ts
 import type { MindMapNode } from '@entities/node'
 import { traverseTree } from '@entities/mindmap'
+import { MM_ACCENT, MM_NODE_DEFAULT } from '@shared/config/theme'
 
 /** Accent color for enc (Terminal Monochrome). */
-export const ENC_ACCENT = '#27b94b'
+export const ENC_ACCENT = MM_ACCENT
 
 /** Default indigo that gets replaced by accent. */
-const DEFAULT_INDIGO = '#5C6BC0'
+const DEFAULT_INDIGO = MM_NODE_DEFAULT
 
 /**
  * Post-processing pipeline для дерева mindmap.

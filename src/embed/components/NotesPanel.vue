@@ -92,6 +92,7 @@ import { renderMermaidInHtml } from '../lib/mermaid'
 import { findNodeById } from '@entities/mindmap'
 import { mindMapKey } from '../injection-keys'
 import { readApiRef } from '../lib/readApiRef'
+import { useTheme } from '@/app/model/useTheme'
 import NotesToolbar from './NotesToolbar.vue'
 
 const props = defineProps({
@@ -101,6 +102,8 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const mindmap = inject(mindMapKey, null)
+
+const { isDark } = useTheme()
 
 const viewMode = ref('split')
 const localNotes = ref('')
@@ -135,10 +138,13 @@ const renderedHtml = ref('')
 
 async function updateRenderedHtml(val) {
   const md = renderMarkdown(val)
-  renderedHtml.value = await renderMermaidInHtml(md)
+  renderedHtml.value = await renderMermaidInHtml(md, { isDark: isDark.value })
 }
 
 watch(localNotes, (val) => updateRenderedHtml(val), { immediate: true })
+
+// Смена темы — перерендер, чтобы диаграммы подхватили палитру
+watch(isDark, () => updateRenderedHtml(localNotes.value))
 
 // --- Обновление ---
 

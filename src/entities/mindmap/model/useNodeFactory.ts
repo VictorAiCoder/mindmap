@@ -1,5 +1,6 @@
 // src/composables/tree/useNodeFactory.ts
 import { NODE_COLORS, DEFAULT_COLOR } from '@shared/config/constants'
+import { MM_NODE_DEFAULT } from '@shared/config/theme'
 import type { MindMapNode } from '@entities/node'
 import type { MindMapDocument } from '@entities/mindmap'
 
@@ -24,7 +25,7 @@ export function createNode(opts: CreateNodeOptions = {}): MindMapNode {
   return {
     id: opts.id ?? generateId(),
     text: opts.text ?? 'Новый узел',
-    color: opts.color ?? '#5C6BC0',
+    color: opts.color ?? MM_NODE_DEFAULT,
     children: opts.children ?? [],
     collapsed: opts.collapsed ?? false,
     notes: opts.notes ?? '',

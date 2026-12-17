@@ -43,9 +43,9 @@ defineProps({
 }
 
 .drag-hint--drop {
-  background: rgba(33, 150, 243, 0.12);
-  border-color: rgba(33, 150, 243, 0.4);
-  color: rgb(33, 150, 243);
+  background: rgba(var(--v-theme-primary), 0.12);
+  border-color: rgba(var(--v-theme-primary), 0.4);
+  color: rgb(var(--v-theme-primary));
 }
 
 .fade-enter-active,

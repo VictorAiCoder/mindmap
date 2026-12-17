@@ -9,6 +9,7 @@ import type { MindMapDocument } from '@entities/mindmap'
 
 import { normalizeScale } from '@entities/node/model/useNodeScale'
 import { NODE_SCALE } from '@entities/node'
+import { MM_NODE_DEFAULT } from '@shared/config/theme'
 
 // ════════════════════════════════════════════════════
 // Type guards
@@ -126,7 +127,7 @@ function normalizeNode(raw: unknown): MindMapNode | null {
   const node: MindMapNode = {
     id:         readString(raw, 'id')    ?? generateFallbackId(),
     text:       readString(raw, 'text')  ?? '',
-    color:      readString(raw, 'color') ?? '#5C6BC0',
+    color:      readString(raw, 'color') ?? MM_NODE_DEFAULT,
     collapsed:  readBoolean(raw, 'collapsed') ?? false,
     notes:      readString(raw, 'notes') ?? '',
     imageId:    readString(raw, 'imageId') ?? null,

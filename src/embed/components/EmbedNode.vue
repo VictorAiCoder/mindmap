@@ -48,6 +48,7 @@ import type { LayoutPosition } from '@features/layout/model/types'
 import type { Clip } from '@entities/image/model/types'
 import type { StoredImage } from '@entities/image/model/types'
 import { embedSlotsKey } from '../injection-keys'
+import { MM_ACCENT } from '@shared/config/theme'
 
 import EmbedNodeContent from './EmbedNodeContent.vue'
 import EmbedNodeImage from './EmbedNodeImage.vue'
@@ -117,7 +118,7 @@ const imageSlotProps = computed(() => ({
 const notesSlotProps = computed(() => ({
   node: node.value,
   notes: node.value.notes ?? '',
-  color: node.value.color || '#27b94b',
+  color: node.value.color || MM_ACCENT,
   isExpanded: false,
   isLong: (node.value.notes ?? '').length > 200 || (node.value.notes ?? '').split('\n').length > 5,
 }))
@@ -180,7 +181,7 @@ const nodeStyle = computed<CSSProperties>(() => ({
 }))
 
 const bgStyle = computed<CSSProperties>(() => {
-  const color = node.value.color || '#27b94b'
+  const color = node.value.color || MM_ACCENT
 
   if (isRoot.value) {
     return {
@@ -232,7 +233,7 @@ const bgStyle = computed<CSSProperties>(() => {
   width: 0.571em;
   height: 0.571em;
   border-radius: 50%;
-  background: #FF9800;
+  background: rgb(var(--v-theme-warning));
   border: 0.107em solid white;
   z-index: 11;
 }
