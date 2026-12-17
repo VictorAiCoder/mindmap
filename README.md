@@ -7,6 +7,7 @@
 ![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/tested_with-Vitest-6e9f18?logo=vitest&logoColor=white)
 ![FSD](https://img.shields.io/badge/architecture-FSD%20v2.1-3b82f6?logo=figma&logoColor=white)
+[![CI](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml)
 
 ---
 

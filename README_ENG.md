@@ -8,6 +8,7 @@ Import a Markdown document — get an interactive mind map. Edit visually — ex
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/tested_with-Vitest-6e9f18?logo=vitest&logoColor=white)
+[![CI](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorAiCoder/mindmap/actions/workflows/ci.yml)
 
 ---
 
