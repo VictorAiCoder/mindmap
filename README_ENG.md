@@ -27,6 +27,7 @@ Most mind map tools lock your data inside proprietary formats. **MindMap is buil
 - 📥 **Bidirectional Markdown I/O** — lossless import/export of nested structures, notes, and code blocks
 - 🌲 **Six layout strategies** — radial, compact, spacious, tree-down, tree-right, mind-map — hot-swappable
 - 📝 **Markdown notes on every node** with GFM support (tables, task lists, blockquotes)
+- 📊 **Mermaid diagrams in node notes** — fenced `mermaid` code blocks render as SVG
 - 🎨 **Syntax highlighting for 50+ languages** via `highlight.js` (atom-one-dark theme)
 - 🖼️ **Inline images** with drag-and-drop attachment
 - ↩️ **Full undo/redo history**
@@ -43,26 +44,26 @@ This section documents the engineering principles that shaped the codebase. It's
 
 ### 1. Composition-first, zero state-management libraries
 
-No Pinia. No Vuex. No Redux-alikes. The entire application state is modeled through **composable functions** (`composables/`), each owning a single slice of behavior:
+No Pinia. No Vuex. No Redux-alikes. The entire application state is modeled through **composable functions** (`src/embed/composables/`, with domain logic pushed down into `src/entities/` and `src/features/`), each owning a single slice of behavior:
 
 ```
-useMindMap           → root orchestrator
-useHistory           → undo/redo stack
-useLayout            → layout dispatcher
-usePersistence       → save/load/import/export
-usePanZoom           → viewport transforms
-useConnections       → edge geometry
-useNodeDrag          → drag mechanics
-useTreeOperations    → CRUD on the tree
-useTreeTraversal     → read-only queries
-useNodeFactory       → node construction
+useMindMapApi        → root orchestrator + API facade   (src/embed/composables/)
+useHistory           → undo/redo stack                  (src/embed/composables/)
+usePersistence       → save/load                        (src/embed/composables/)
+usePanZoom           → viewport transforms              (src/embed/composables/)
+useConnections       → edge geometry                    (src/embed/composables/)
+useNodeDrag          → drag mechanics                   (src/embed/composables/)
+useTreeOperations    → CRUD on the tree                 (src/embed/composables/)
+useLayout            → layout orchestration             (src/features/layout/)
+useTreeTraversal     → read-only queries                (src/entities/mindmap/)
+useNodeFactory       → node construction                (src/entities/mindmap/)
 ```
 
-Each composable is **framework-idiomatic** (returns reactive refs, exposes typed APIs) and **independently testable** — see `useConnections.spec.ts`.
+Each composable is **framework-idiomatic** (returns reactive refs, exposes typed APIs) and **independently testable** — pure logic lives outside components by design.
 
 ### 2. Strategy Pattern for layout engines
 
-Layout algorithms live as isolated modules under `composables/layout/`:
+Layout algorithms live as isolated modules under `src/features/layout/lib/`:
 
 ```
 layoutCompact.ts
@@ -73,7 +74,7 @@ layoutTreeDown.ts
 layoutTreeRight.ts
 ```
 
-Adding a new layout requires **zero changes** to the core — just drop a file implementing the `LayoutStrategy` contract and register it in `useLayout.ts`. Shared geometry helpers are extracted to `layoutUtils.ts` to keep each strategy declarative and focused.
+Adding a new layout requires **zero changes** to the core — just drop a file implementing the `LayoutFn` contract and register it in the `LAYOUT_TYPES` registry (`src/features/layout/model/useAutoLayout.ts`). Shared geometry helpers are extracted to `layoutUtils.ts` to keep each strategy declarative and focused.
 
 This follows the **Open/Closed Principle** at the feature level.
 
@@ -81,27 +82,27 @@ This follows the **Open/Closed Principle** at the feature level.
 
 Vue's `provide`/`inject` is powerful but untyped by default. The project addresses this with:
 
-- **`types/injection-keys.ts`** — `InjectionKey<T>` tokens for every provided contract
-- **`utils/injectStrict.ts`** — a type-narrowing wrapper that throws on missing injections, eliminating the `T | undefined` mess from consumer code
+- **`src/embed/injection-keys.ts`** — `InjectionKey<T>` tokens for every provided contract
+- **`src/shared/lib/injectStrict.ts`** — a type-narrowing wrapper that throws on missing injections, eliminating the `T | undefined` mess from consumer code
 
 ```ts
 // Consumer code stays clean and safe:
-const api = injectStrict(MindMapApiKey)  // Typed as MindMapApi, guaranteed non-null
+const api = injectStrict(mindMapKey)  // Typed as MindMapApi, guaranteed non-null
 ```
 
 ### 4. Domain logic separated from UI
 
-The `composables/tree/` module splits tree concerns using SRP:
+The tree domain is split across layers using SRP:
 
-- **`useNodeFactory.ts`** — node construction (Factory)
-- **`useTreeOperations.ts`** — mutations: add, remove, move, reparent (Command)
-- **`useTreeTraversal.ts`** — pure read queries: find, walk, filter (Visitor)
+- **`src/entities/mindmap/model/useNodeFactory.ts`** — node construction (Factory)
+- **`src/embed/composables/useTreeOperations.ts`** — mutations: add, remove, move, reparent (Command)
+- **`src/entities/mindmap/model/useTreeTraversal.ts`** — pure read queries: find, walk, filter (Visitor)
 
 Components never touch the tree directly. They call operations; operations are recorded by `useHistory`; history replays operations in reverse for undo. This makes **undo/redo a free consequence of the architecture**, not a retrofit.
 
 ### 5. Reversible Markdown serialization
 
-`persistence/importMarkdown.ts` and `persistence/exportMarkdown.ts` are designed as **inverse functions**: `export(import(md)) ≈ md`. This means:
+`src/features/persistence/lib/importMarkdown.ts` and `src/features/persistence/lib/exportMarkdown.ts` are designed as **inverse functions**: `export(import(md)) ≈ md`. This means:
 
 - No proprietary format to learn
 - No vendor lock-in
@@ -109,7 +110,7 @@ Components never touch the tree directly. They call operations; operations are r
 
 ### 6. Single source of truth for Markdown rendering
 
-`useMarkdown.ts` is the **only** place that calls `marked.parse`. All components consume `renderMarkdown(text)` — which means:
+`src/embed/lib/markdown.ts` is the **only** place that calls `marked.parse`. All components consume `renderMarkdown(text)` — which means:
 
 - XSS sanitization is enforced **once**, infrastructure-level (via DOMPurify with a strict allow-list)
 - Syntax highlighting config lives in **one** place
@@ -117,7 +118,7 @@ Components never touch the tree directly. They call operations; operations are r
 
 ### 7. Tree-shaken syntax highlighting
 
-Instead of the 1 MB default `highlight.js` bundle, languages are **explicitly registered** in `composables/notes/hljsSetup.ts`:
+Instead of the 1 MB default `highlight.js` bundle, languages are **explicitly registered** in `src/embed/lib/hljsSetup.ts`:
 
 - 50 languages chosen by real-world popularity (TIOBE / GitHub stats)
 - Common aliases mapped (`ts` → typescript, `yml` → yaml, `sh` → bash, `html` → xml)
@@ -125,7 +126,7 @@ Instead of the 1 MB default `highlight.js` bundle, languages are **explicitly re
 
 ### 8. Math-driven UI primitives
 
-Node connections are rendered as **cubic Bezier curves** (`utils/bezier.ts`), with control points computed to produce natural-feeling organic edges — not polyline zigzags. The geometry module is **pure** and unit-tested (`bezier.spec.ts`).
+Node connections are rendered as **cubic Bezier curves** (`src/shared/lib/bezier.ts`), with control points computed to produce natural-feeling organic edges — not polyline zigzags. The geometry module is **pure** and unit-tested (`src/shared/lib/__tests__/bezier.spec.ts`).
 
 ### 9. Design-token-based theming
 
@@ -144,12 +145,13 @@ No hardcoded colors. All styles consume Vuetify CSS variables (`var(--v-theme-su
 
 Tests target **pure domain logic**, where the value-per-test is highest:
 
-- `utils/bezier.spec.ts` — geometric correctness of curves
-- `composables/canvas/__tests__/useConnections.spec.ts` — connection graph behavior
+- `src/shared/lib/__tests__/bezier.spec.ts` — geometric correctness of curves
 
 UI components are intentionally **not** unit-tested — the framework (Vue + Vuetify) already guarantees rendering correctness, and E2E tests would cover user flows better than shallow component tests. This is a deliberate **test-what-matters** stance.
 
-Stack: **Vitest** + **happy-dom** + **@vue/test-utils**.
+The next test on the roadmap is the round-trip property that the architecture promises: `export(import(md)) ≈ md` — serialization reversibility deserves its own golden test.
+
+Stack: **Vitest** + **happy-dom**.
 
 ---
 
@@ -191,25 +193,19 @@ npm run test       # Run all tests once
 
 ## 📁 Project Structure
 
+Feature-Sliced Design v2.1 — imports go strictly top-down, every slice exposes its public API via `index.ts`:
+
 ```
 src/
-├── components/
-│   ├── canvas/      # Viewport, zoom, pan, drag hints
-│   ├── node/        # Node rendering, actions, content, notes preview
-│   └── panels/      # Toolbars and notes editor
-├── composables/
-│   ├── canvas/      # Connection geometry, pan/zoom (+ tests)
-│   ├── drag/        # Drag-and-drop and node-drag mechanics
-│   ├── layout/      # 6 pluggable layout strategies
-│   ├── notes/       # highlight.js setup
-│   ├── persistence/ # Markdown import/export
-│   ├── tree/        # Tree factory / operations / traversal
-│   └── *.ts         # Cross-cutting: history, theme, markdown, ...
-├── types/           # Shared interfaces, injection keys, API contracts
-└── utils/           # Pure helpers (Bezier, injectStrict) + tests
+├── app/        # Application layer: global theme state (useTheme)
+├── editor/     # Editor shell: toolbar, editor actions, embed-mode toggle
+├── embed/      # Embeddable map library: canvas, nodes, notes, markdown/mermaid rendering, typed public API (index.ts)
+├── entities/   # Domain slices: node, mindmap (tree traversal/factory), image
+├── features/   # Feature slices: layout (6 pluggable strategies), persistence (markdown import/export)
+└── shared/     # Reusable primitives: Bezier geometry, injectStrict, config constants (+ unit tests)
 ```
 
-Every directory has a **single responsibility**. Cross-module communication goes through typed contracts in `types/`.
+Every layer has a **single responsibility**. Cross-module communication goes through typed injection keys (`src/embed/injection-keys.ts`) and typed public APIs.
 
 ---
 
