@@ -1,6 +1,6 @@
 <!-- src/editor/toolbar/ToolbarPanel.vue -->
 <template>
-  <v-app-bar elevation="2" color="primary" density="comfortable" class="toolbar-bar">
+  <v-app-bar elevation="2" density="comfortable" class="toolbar-bar">
     <v-app-bar-title class="d-flex align-center">
       <v-icon icon="mdi-brain" class="mr-2" />
       <span class="font-weight-bold">MindMap</span>
@@ -28,7 +28,7 @@
         </template>
       </v-tooltip>
 
-      <v-chip size="small" class="ml-3" variant="tonal" color="white">
+      <v-chip size="small" class="ml-3" variant="tonal">
         {{ nodeCount }} узлов · глубина {{ depth }}
       </v-chip>
     </v-app-bar-title>
@@ -252,5 +252,6 @@ function onFileSelected(e: Event): void {
 .toolbar-bar {
   background-color: rgb(var(--v-theme-app-bar)) !important;
   border-bottom: 1px solid var(--mm-toolbar-border);
+  color: rgb(var(--v-theme-on-surface));
 }
 </style>
