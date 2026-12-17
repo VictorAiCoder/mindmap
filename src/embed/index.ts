@@ -1,5 +1,8 @@
 ﻿// embed/index.ts — public API for mindmap-embed
 
+// CSS-токены темы (--mm-*) идут в dist/embed/style.css — их требует canvas-wrapper в embed
+import '@shared/config/theme.css'
+
 // ─── Components ──────────────────────────────────
 export { default as MindmapViewer } from './MindmapViewer.vue'
 export { default as MindMapCanvas } from './components/MindMapCanvas.vue'

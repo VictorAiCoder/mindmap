@@ -1,0 +1,13 @@
+/* Токены темы mindmap — скоуп по классам Vuetify (.v-theme--light / .v-theme--dark) */
+.v-theme--light {
+  --mm-canvas-bg: #F2F3F5;
+  --mm-grid-line: rgba(0, 0, 0, 0.06);
+  --mm-toolbar-border: rgba(0, 0, 0, 0.08);
+  --mm-surface-line: rgba(0, 0, 0, 0.08);
+}
+.v-theme--dark {
+  --mm-canvas-bg: #16181A;
+  --mm-grid-line: rgba(255, 255, 255, 0.06);
+  --mm-toolbar-border: rgba(255, 255, 255, 0.08);
+  --mm-surface-line: rgba(255, 255, 255, 0.08);
+}

@@ -2,6 +2,8 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import 'vuetify/styles'
+import './shared/config/theme.css'
+import { MM_LIGHT, MM_DARK } from './shared/config/theme'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
@@ -13,6 +15,10 @@ import 'highlight.js/styles/github-dark.css'
 const vuetify = createVuetify({
   components,
   directives,
+  theme: {
+    defaultTheme: 'light',
+    themes: { light: MM_LIGHT, dark: MM_DARK },
+  },
 })
 
 createApp(App).use(vuetify).mount('#app')

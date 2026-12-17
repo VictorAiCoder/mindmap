@@ -1,6 +1,6 @@
 <!-- src/editor/toolbar/ToolbarPanel.vue -->
 <template>
-  <v-app-bar elevation="2" color="primary" density="comfortable">
+  <v-app-bar elevation="2" color="primary" density="comfortable" class="toolbar-bar">
     <v-app-bar-title class="d-flex align-center">
       <v-icon icon="mdi-brain" class="mr-2" />
       <span class="font-weight-bold">MindMap</span>
@@ -246,3 +246,11 @@ function onFileSelected(e: Event): void {
   }
 }
 </script>
+
+<style scoped>
+/* Фон тулбара — токен app-bar (тёмный не выпадает из канваса), границы — из theme.css */
+.toolbar-bar {
+  background-color: rgb(var(--v-theme-app-bar)) !important;
+  border-bottom: 1px solid var(--mm-toolbar-border);
+}
+</style>

@@ -15,7 +15,12 @@
         <svg class="scene-svg">
           <defs v-if="!isEmbed">
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="0.5" />
+              <path
+                d="M 40 0 L 0 0 0 40"
+                fill="none"
+                :style="{ stroke: 'var(--mm-grid-line)' }"
+                stroke-width="0.5"
+              />
             </pattern>
           </defs>
           <rect v-if="!isEmbed" x="0" y="0" width="100%" height="100%" fill="url(#grid)" />
@@ -504,7 +509,9 @@ function closeSegmentEditor() {
 
 <style scoped>
 .canvas-wrapper {
-  --enc-background:rgb(49 52 51 / 28%);
+  /* --enc-background сохранён: enc переопределяет его в своей main.css (embed-совместимость).
+     Значение приходит из shared/config/theme.css по скоупу .v-theme--light / .v-theme--dark */
+  --enc-background: var(--mm-canvas-bg);
   width: 100%;
   height: calc(100vh - 64px);
   overflow: hidden;
