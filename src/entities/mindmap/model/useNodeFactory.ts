@@ -1,5 +1,5 @@
 // src/composables/tree/useNodeFactory.ts
-import { NODE_COLORS, DEFAULT_COLOR } from '@shared/config/constants'
+import { DEFAULT_COLOR } from '@shared/config/constants'
 import { MM_NODE_DEFAULT } from '@shared/config/theme'
 import type { MindMapNode } from '@entities/node'
 import type { MindMapDocument } from '@entities/mindmap'
@@ -47,21 +47,86 @@ export function createDefaultDocument(): MindMapDocument {
   }
 }
 
+/**
+ * Демо-карта по умолчанию — самодемонстрация фич «MindMap Tool».
+ * Структура зеркалирует docs/sample.md: экспорт в markdown даёт тот же файл.
+ */
 function createDefaultTree(): MindMapNode {
   return createNode({
-    text: 'Главная идея',
-    color: DEFAULT_COLOR,
+    text: 'MindMap Tool',
+    color: DEFAULT_COLOR, // #5C6BC0 — индиго
     children: [
       createNode({
-        text: 'Подтема 1',
+        text: 'Почему markdown',
         color: '#26A69A',
-        notes: '**Важно:** проработать детали\n\n- пункт 1\n- пункт 2',
         children: [
-          createNode({ text: 'Детали 1.1', color: '#66BB6A' })
-        ]
+          createNode({
+            text: 'LLM-эпоха',
+            notes: 'Ответ модели → навигируемая карта',
+          }),
+          createNode({
+            text: 'Git-native',
+            notes: 'Diff, review, версионирование',
+          }),
+          createNode({
+            text: 'Обратимость',
+            notes: 'export(import(md)) ≈ md',
+          }),
+        ],
       }),
-      createNode({ text: 'Подтема 2', color: '#FF7043' }),
-      createNode({ text: 'Подтема 3', color: '#AB47BC' })
-    ]
+      createNode({
+        text: 'Возможности',
+        color: '#FF7043',
+        children: [
+          createNode({
+            text: 'Редактор',
+            notes: [
+              '- Drag-and-drop дерева',
+              '- Undo/redo до 50 шагов',
+              '- Pan & zoom, Bezier-кривые',
+            ].join('\n'),
+          }),
+          createNode({
+            text: 'Заметки узла',
+            color: '#66BB6A',
+            notes: [
+              '- GFM: таблицы, чек-листы',
+              '- Подсветка кода (highlight.js)',
+              '',
+              '| Фича | Статус |',
+              '|------|--------|',
+              '| Markdown I/O | готово |',
+              '| 6 раскладок | готово |',
+              '',
+              '```ts',
+              'const api = useMindMapApi(rootNode)',
+              'api.toggleCollapse(nodeId)',
+              '```',
+            ].join('\n'),
+          }),
+          createNode({
+            text: 'Встраивание',
+            notes: [
+              '- Embed-бандл ~190 КБ',
+              '- Vue 3 peer dependency',
+            ].join('\n'),
+          }),
+        ],
+      }),
+      createNode({
+        text: 'Стек',
+        color: '#AB47BC',
+        children: [
+          createNode({
+            text: 'Core',
+            notes: '- Vue 3.5 · TypeScript 5.9',
+          }),
+          createNode({
+            text: 'Инструменты',
+            notes: '- Vite 7 · Vitest · FSD',
+          }),
+        ],
+      }),
+    ],
   })
 }
